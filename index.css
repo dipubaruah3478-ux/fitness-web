@@ -1,0 +1,330 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --primary: #064E3B;
+    --primary-light: #10B981;
+    --accent: #d4a353;
+    --bg-light: #f7f7f5;
+    --bg-dark: #090c10;
+
+    --site-bg: #f7f7f5;
+    --site-surface: #ffffff;
+    --site-surface-muted: #f1f1ee;
+    --site-border: rgba(24, 24, 27, 0.08);
+    --site-text: #111827;
+    --site-text-muted: #52525b;
+    --site-accent: #059669;
+    --site-gold: #b58328;
+
+    /* AxomFit Coach Theme Variables (edit here to retheme the entire Coach UI) */
+    --coach-accent: #059669;
+    --coach-accent-2: #0d9488;
+    --coach-gold: #b58328;
+    --coach-accent-soft: rgba(5, 150, 105, 0.14);
+    --coach-gold-soft: rgba(181, 131, 40, 0.14);
+    --coach-surface: rgba(250, 250, 248, 0.9);
+    --coach-surface-elevated: rgba(255, 255, 255, 0.88);
+    --coach-sidebar-bg: rgba(244, 244, 241, 0.94);
+    --coach-border: rgba(24, 24, 27, 0.09);
+    --coach-border-strong: rgba(5, 150, 105, 0.28);
+    --coach-text: #111827;
+    --coach-text-muted: #52525b;
+    --coach-user-from: #059669;
+    --coach-user-via: #0d9488;
+    --coach-user-to: #065f46;
+    --coach-ai-glass: rgba(255, 255, 255, 0.82);
+    --coach-shadow: 0 24px 64px -16px rgba(15, 23, 42, 0.2), 0 0 0 1px rgba(15, 23, 42, 0.06);
+    --coach-mesh-1: rgba(16, 185, 129, 0.14);
+    --coach-mesh-2: rgba(20, 184, 166, 0.12);
+    --coach-mesh-3: rgba(212, 163, 83, 0.15);
+  }
+
+  .dark {
+    --site-bg: #090c10;
+    --site-surface: #11161d;
+    --site-surface-muted: #171d26;
+    --site-border: rgba(255, 255, 255, 0.08);
+    --site-text: #f4f4f6;
+    --site-text-muted: #9ca3af;
+    --site-accent: #10b981;
+    --site-gold: #d4a353;
+
+    --coach-accent: #10b981;
+    --coach-accent-2: #14b8a6;
+    --coach-gold: #d4a353;
+    --coach-accent-soft: rgba(16, 185, 129, 0.18);
+    --coach-gold-soft: rgba(212, 163, 83, 0.16);
+    --coach-surface: rgba(11, 15, 20, 0.9);
+    --coach-surface-elevated: rgba(17, 22, 29, 0.82);
+    --coach-sidebar-bg: rgba(13, 17, 23, 0.95);
+    --coach-border: rgba(255, 255, 255, 0.09);
+    --coach-border-strong: rgba(16, 185, 129, 0.34);
+    --coach-text: #f4f4f6;
+    --coach-text-muted: #9ca3af;
+    --coach-user-from: #059669;
+    --coach-user-via: #0d9488;
+    --coach-user-to: #064e3b;
+    --coach-ai-glass: rgba(20, 26, 34, 0.78);
+    --coach-shadow: 0 28px 80px -18px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    --coach-mesh-1: rgba(16, 185, 129, 0.16);
+    --coach-mesh-2: rgba(13, 148, 136, 0.14);
+    --coach-mesh-3: rgba(212, 163, 83, 0.12);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--site-bg);
+    color: var(--site-text);
+    font-family: "Plus Jakarta Sans", "Inter", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.55);
+}
+
+@keyframes axom-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn,
+.animate-fade-in {
+  animation: axom-fade-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes coach-shimmer {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+@keyframes coach-cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes coach-mesh-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -12px, 0) scale(1.06);
+  }
+}
+
+.coach-shimmer-text {
+  background-image: linear-gradient(
+    110deg,
+    var(--coach-text) 20%,
+    var(--coach-accent) 45%,
+    var(--coach-gold) 55%,
+    var(--coach-text) 80%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: coach-shimmer 4.5s linear infinite;
+}
+
+.coach-thinking-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--coach-text-muted) 0%,
+    var(--coach-accent) 45%,
+    var(--coach-gold) 60%,
+    var(--coach-text-muted) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: coach-shimmer 2s linear infinite;
+}
+
+.coach-skeleton-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.12) 0%,
+    rgba(148, 163, 184, 0.28) 50%,
+    rgba(148, 163, 184, 0.12) 100%
+  );
+  background-size: 220% 100%;
+  animation: coach-shimmer 1.7s linear infinite;
+}
+
+.coach-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  border-radius: 1px;
+  background: linear-gradient(180deg, var(--coach-accent), var(--coach-gold));
+  animation: coach-cursor-blink 0.9s steps(1, end) infinite;
+}
+
+.coach-mesh-blob {
+  animation: coach-mesh-drift 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.coach-markdown {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.coach-markdown > *:first-child {
+  margin-top: 0;
+}
+.coach-markdown > *:last-child {
+  margin-bottom: 0;
+}
+
+.coach-markdown p {
+  margin: 0.45rem 0;
+}
+
+.coach-markdown h1,
+.coach-markdown h2,
+.coach-markdown h3,
+.coach-markdown h4 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0.8rem 0 0.35rem;
+  line-height: 1.3;
+}
+
+.coach-markdown h3 {
+  font-size: 0.95rem;
+  color: var(--coach-accent);
+}
+
+.coach-markdown ul,
+.coach-markdown ol {
+  margin: 0.45rem 0;
+  padding-left: 1.2rem;
+}
+
+.coach-markdown ul {
+  list-style-type: disc;
+}
+
+.coach-markdown ol {
+  list-style-type: decimal;
+}
+
+.coach-markdown li {
+  margin: 0.22rem 0;
+}
+
+.coach-markdown strong {
+  font-weight: 700;
+}
+
+.coach-markdown code {
+  font-size: 0.78rem;
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.4rem;
+  background: var(--coach-accent-soft);
+  border: 1px solid var(--coach-border);
+}
+
+.coach-markdown pre {
+  margin: 0.65rem 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.85rem;
+  overflow-x: auto;
+  background: rgba(2, 6, 23, 0.85);
+  color: #e2e8f0;
+  border: 1px solid var(--coach-border);
+}
+
+.coach-markdown pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+.coach-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.65rem 0;
+  font-size: 0.78rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--coach-border);
+}
+
+.coach-markdown th,
+.coach-markdown td {
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--coach-border);
+}
+
+.coach-markdown th {
+  font-weight: 700;
+  background: var(--coach-accent-soft);
+}
+
+.coach-markdown blockquote {
+  margin: 0.6rem 0;
+  padding: 0.45rem 0.8rem;
+  border-left: 3px solid var(--coach-gold);
+  background: var(--coach-gold-soft);
+  border-radius: 0 0.6rem 0.6rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fadeIn,
+  .animate-fade-in,
+  .coach-shimmer-text,
+  .coach-thinking-shimmer,
+  .coach-skeleton-shimmer,
+  .coach-cursor,
+  .coach-mesh-blob {
+    animation: none !important;
+  }
+}
